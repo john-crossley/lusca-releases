@@ -17,7 +17,7 @@ The app is signed and notarized. To update, quit Lusca and replace the app in **
 - Open **Review** to see uncommitted changes or compare your branch with a base branch such as `origin/develop`.
 - Sort images by how much they changed, step through earlier versions, or mark files as reviewed as you go.
 - Press ⌘K to open the command palette, or press **?** for keyboard shortcuts.
-- From a terminal, run `open -a Lusca .` in a Git repository, or run `/Applications/Lusca.app/Contents/MacOS/lusca . --base origin/develop` to specify a comparison.
+- From a terminal, run `/Applications/Lusca.app/Contents/MacOS/lusca .` in a Git repository. Add `--base origin/develop` to review your branch against that base.
 
 Read the [user guide](docs/guide.md) for details on image review, Git LFS, staging, and recovery.
 
