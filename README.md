@@ -6,6 +6,25 @@ Lusca is a native Git client for repositories with lots of images, including sna
 
 Lusca requires an Apple Silicon Mac running macOS 15 Sequoia or later.
 
+### Homebrew
+
+```sh
+brew tap john-crossley/lusca https://github.com/john-crossley/lusca-releases.git
+brew install --cask john-crossley/lusca/lusca
+```
+
+The tap and the ZIP are public. To update, run `brew update` and `brew upgrade --cask lusca`.
+
+If you already use the old private tap, switch its remote. The reset below replaces the
+local tap checkout, so save any local edits to the tap first.
+
+```sh
+brew tap --custom-remote john-crossley/lusca https://github.com/john-crossley/lusca-releases.git
+brew update-reset "$(brew --repository john-crossley/lusca)"
+```
+
+### Manual download
+
 1. Open the [latest release](https://github.com/john-crossley/lusca-releases/releases/latest) and download the `Lusca-<version>-arm64.zip` asset.
 2. Unzip it and drag `Lusca.app` to **Applications**.
 3. Open Lusca and choose **Open Repository…** (⌘O) to select a local Git repository.
