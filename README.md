@@ -13,7 +13,8 @@ brew tap john-crossley/lusca https://github.com/john-crossley/lusca-releases.git
 brew install --cask john-crossley/lusca/lusca
 ```
 
-The tap and the ZIP are public. To update, run `brew update` and `brew upgrade --cask lusca`.
+The tap and the ZIP are public. To update, run `brew update` and
+`brew upgrade --cask john-crossley/lusca/lusca`.
 
 If you already use the old private tap, switch its remote. The reset below replaces the
 local tap checkout, so save any local edits to the tap first.
