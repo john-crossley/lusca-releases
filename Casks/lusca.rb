@@ -7,6 +7,7 @@ cask "lusca" do
   desc "Native Git client with visual image diffs and Git LFS support"
   homepage "https://github.com/john-crossley/lusca-releases"
 
+  auto_updates true
   depends_on macos: :sequoia
   depends_on arch: :arm64
 
