@@ -1,6 +1,6 @@
 cask "lusca" do
-  version "0.2.12"
-  sha256 "49c97fa958ee24f580ef78150dbce413334e1e94fd01509557f413b07af50dfb"
+  version "0.2.13"
+  sha256 "279dcdbf51f6e66756d35c47c1cc63393778298a39d47c07f33b32860470c183"
 
   url "https://github.com/john-crossley/lusca-releases/releases/download/v#{version}/Lusca-#{version}-arm64.zip"
   name "Lusca"
