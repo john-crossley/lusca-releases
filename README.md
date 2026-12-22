@@ -4,7 +4,7 @@ Lusca is a native Git client for repositories with lots of images, including sna
 
 ## Install on macOS
 
-Lusca requires an Apple Silicon Mac running macOS 15 Sequoia or later.
+Lusca requires an Apple Silicon Mac running macOS 26 Tahoe or later.
 
 ### Homebrew
 
