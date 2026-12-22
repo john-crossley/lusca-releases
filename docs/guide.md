@@ -116,6 +116,53 @@ Press `Space` (`⌘↩`) to mark the current image as reviewed and move to the n
 
 An image bigger than 256 MB, or than 64 megapixels, is marked **Too large** and isn't read or decoded, so one huge file can't use up the memory. Added and deleted images show the missing side. When an LFS object isn't available locally, **Fetch from remote** downloads it into Git's LFS store without changing your checkout. **Cancel**, under it while it runs, stops the download.
 
+## Comparing any two images
+
+The **Compare** page (`⌘6`, near the bottom of the rail) compares two image files from anywhere on your Mac, with or without a repository open. It takes PNG, JPEG, GIF and WebP images. To open some:
+
+- Drop one or two images onto the window, on any page.
+- Choose **File → Compare Images…** (`⌥⌘I`), or **Compare Images…** on the welcome screen.
+- In the Finder, right-click images and choose **Open With → Lusca**.
+- Run `lusca before.png after.png`.
+
+The first image is the before side and the second is the after side; with more than two, Lusca compares the first two and says so. An image opened on its own fills the empty side, or replaces the after side when both are taken. Side by side, dropping an image on one half replaces that side, as **Replace…** beside its name does. The arrows button swaps the two (`X` / `⌥⌘X`), and **Clear** closes both.
+
+The views, zoom and loupe work as they do on the Review page. When the images are different sizes, **Scale to Match**, beside **Loupe**, enlarges the smaller one to the size of the other, so a 1× and a 2× export line up. It's on to begin with; turn it off to see each at its own size. The sizes shown above the images are always their own. Enlarging softens an image, so in the Difference view, **Ignore changes under** 5% or 10% leaves out most of the noise around edges. Images in a repository are never scaled, as a change of size is something to review.
+
+Lusca reads the files again when you come back to the window or press `⌘R`, so you can export an image again and see it straight away.
+
+## Looking through Xcode test results
+
+On macOS, Lusca opens the `.xcresult` bundle Xcode writes for each test run, with or without a repository open. The **Tests** page (`⌘7`) lists the tests that failed and shows what each one left behind. To open a bundle:
+
+- Drop it onto the window, on any page.
+- Choose **File → Open Test Results…** (`⌥⌘R`), **Open Test Results…** on the welcome screen, or the same action in the command palette.
+- In the Finder, right-click it and choose **Open With → Lusca**.
+- Run `lusca path/to/Tests.xcresult`.
+
+This needs Xcode 16 or later. The tool that reads a bundle comes with Xcode and not with Apple's Command Line Tools alone. If you have Xcode and Lusca still asks for it, choose it under **Xcode › Settings › Locations › Command Line Tools**.
+
+The list starts with the run's summary: how many tests failed and passed, the device, and when it finished. Under it is every failed test, grouped by suite; hover over one for why it failed. `↑`/`↓` move through them. Selecting one shows all its messages, with the file and line of each, and the button beside its name copies them. Its attachments are in a strip below, snapshots first, and `←`/`→` move between them:
+
+- **Snapshots.** The reference is the before side and the failure is the after side, with the same views, zoom, loupe and **Scale to Match** as the [Compare page](#comparing-any-two-images). Lusca recognises the names [swift-snapshot-testing](https://github.com/pointfreeco/swift-snapshot-testing) and [iOSSnapshotTestCase](https://github.com/uber/ios-snapshot-test-case) give their images. A test with several snapshots has one comparison for each, and snapshots from different devices, configurations, arguments or repeated runs are never mixed. The difference image the library made is left out when there's a pair, as the **Difference** view shows the same thing.
+- **Other images**, such as screenshots, on their own. So is a reference or failure with no partner.
+- **Text**, such as logs, up to 4 MB, with line numbers. **Copy** takes all of it.
+- **Videos** and other files, with **Show in Finder** and a button that opens them in their default app.
+
+### Accepting a new snapshot
+
+When a snapshot changed on purpose, open the repository the tests are from and press `A` (`⌥⌘A`), or click **Accept** over the images. Lusca replaces the reference in your repository with the failure image. It isn't staged: it shows up on the Review and Commit pages like any other change. Ticks mark what you've accepted, and **Undo** puts the old reference back.
+
+The tests can have run anywhere, such as in CI. Lusca takes the reference's path from the failure message and looks for a file in your repository whose path ends the same way. It only replaces a file that's exactly the image the test compared with. When it isn't, as when you have another branch checked out, the bar over the images says so and nothing is changed. A copy of each replaced reference is kept for a while under **File Recovery**.
+
+This works with swift-snapshot-testing, whose messages name the file. iOSSnapshotTestCase's don't, so its snapshots can be compared but not accepted, and neither can a snapshot recorded for the first time, as there's nothing to replace.
+
+### Reading a bundle again
+
+`⌘R` reads the bundle again, for when another run has replaced it. **File → Close Test Results**, or the cross beside its name, closes it.
+
+Attachments are copied out of the bundle one test at a time, as you select them, into a temporary folder that's removed when you close the bundle or quit. Lusca doesn't change the results, but Apple's tool adds an index to a bundle the first time anything reads it, so a bundle in a folder you can't write to may not open. A bundle from a run that was stopped early is often incomplete, and Lusca says so.
+
 ## Reviewing a branch like a pull request
 
 Choose **Branch changes** from the picker in the toolbar, or start Lusca with a base branch:
@@ -182,8 +229,6 @@ Once a discard completes, its checkpoint keeps only what undoing it needs. It dr
 For manual recovery, preserve the checkpoint and copy the desired version to a separate folder first, using the manifest to find its original filename. Check for other running Git operations before clearing an `index.lock` left by an interrupted process. Do not blindly replace the current index with `index.before`, because later staging may differ. The library's `recovery::restore_missing_files` helper restores only absent paths at the recorded HEAD and retains the checkpoint; it never replaces existing working files or the index.
 
 Unsupported no-overwrite operations, cross-filesystem moves, unavailable staged LFS media, and preparation/copy errors stop the operation rather than fall back to replacing live files. The backend safety regressions passed on macOS and native Linux; Windows runtime, complete Linux/Windows application acceptance, and hardware power-loss behavior remain unverified.
-
-
 
 ## Browsing history
 
@@ -302,7 +347,7 @@ If Lusca ever crashes, it keeps a report of what happened in `~/Library/Logs/Lus
 
 ## Command palette
 
-Press `⌘K`, or choose **Go › Command Palette…**, to search everything at once: the actions in the menus with their shortcuts, every branch, the changed files, and the last 300 commits. Type any letters of what you want in order, such as `gobr` for **Go to Branches**; matches at the start of words rank first. `↑`/`↓` move through the results, `Return` or a click picks one, and `Esc` closes it. Picking a branch switches to it, a file selects it on the Review page, and a commit opens it for review.
+Press `⌘K`, or choose **Go › Command Palette…**, to search everything at once: the actions in the menus with their shortcuts, every branch, the changed files, and the last 300 commits. Type any letters of what you want in order, such as `gobr` for **Go to Branches**; matches at the start of words rank first. `↑`/`↓` move through the results, `Return` or a click picks one, and `Esc` closes it. Picking a branch switches to it, a file selects it on the Review page, and a commit opens it for review. Without a repository open, it lists the actions that don't need one.
 
 ## Patch files
 
@@ -359,7 +404,7 @@ auto_fetch_minutes = 15 # 0 turns automatic fetching off
 
 [layout]
 commit = 320            # points; a list left out follows the window's width
-changed_files = 240     # also "changes", "history", "history_graph", "branches", "branch_files"
+changed_files = 240     # also "changes", "history", "history_graph", "branches", "branch_files", "tests"
 
 [appearance]
 theme = "lusca-dark"  # by id, such as "tokyo-night" or "github-light"
